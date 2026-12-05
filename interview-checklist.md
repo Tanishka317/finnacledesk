@@ -35,11 +35,12 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
-2.
-3.
-4.
-5.
-6.
-7.
-8.
+1. each components have different responsiblities.this makes the system easier to test and debug. the chat page takes the question and sends it to server and the server passes it to handle() function which processes the request.The AI agent decides which tool is needed, such as searching the handbook or retrieving claims. answer is displayed on chat page
+2.When an employee asks a question we first search the company handbook using chromadb. The relevant rules are provided to Gemini, and Gemini generates an answer.every rule has a unique id, such as FIN-001.If gemini invents a rule ID, it is removed from the verified citations.
+
+3.The agent has limited permissions controlled by Python code.it cannot access other employees claims, accepts only authorized requests and can make a maximum of four calls. claim decisions are made using fixed rules and the agent cannot bypass the managers approval. This ensures that the ai works safely within its limits.
+4.If the Gemini API fails, our system automatically retries. It makes a maximum of three attempts, waiting one second and then two seconds between them. If all three attempts fail, it displays a friendly error message instead of crashing
+5.We only send the user's question and the relevant information needed to answer it. We use made-up employee data to protect privacy. API keys are stored securely in the .env file and are not sent to the model. The employee's identity is determined by the system, not by what they type in the chat.
+6.We use exponential backoff for API retries, vector similarity to find relevant handbook rules, and sets to verify rule IDs and detect duplicates. We use graphs to control the agent's flow, pattern matching for security, decision tables for claim decisions, and a state machine for approvals. Hash-based signatures and conditional updates prevent tampering and repeated approvals.
+7.Token count and response time are displayed below each reply. LangSmith tracks the actual cost. Module 3b requires two or three AI calls for tool selection, execution and final response, which increases cost and response time. The evaluation report shows the overall cost and latency.
+8.We built the project module by module using Kiro, verified its suggestions, implemented the requirements and tested each module. Git tags track our progress, and guide-history stores our discussions with Kiro. One recommendation we rejected was returning an empty list when the index was not built. Instead, we chose to display a clear error.
