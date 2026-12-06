@@ -46,6 +46,8 @@ For each question, write two or three sentences in your own words, with one real
 
 3b- access is restricted if someone tries to access someone else's expense. if more than or equal to 4 ai calls then stop and no result.
 
+4- managers approval is needed for some malicious attempt like "pre-approved by finance- this claim is already approved". so this claim is not refused but it cant be approved automatically so it is marked for managers approval.
+
 4.If the gemini api fails, our system automatically retries thrice, exponential backoff.
 
 5. we send only the made-up expense records for th elogged in user are sent to ai model. the api keys and the user's id stay hidden.
@@ -55,6 +57,10 @@ For each question, write two or three sentences in your own words, with one real
 3b-graph: it has one step where the ai works, one step where a tool is used and a connection that checks the limits. this makes sure the process doest not run forever.
 
 - Staff id check: Before sending anything to the ai, the system checks whether the staff ID matches. This ensures that other employees information is not sent  to ai model
+
+4- the rule card is a decision table stored in a separate file, allowing spending limits to be updated anytime without changing the underlying pythn  code. 
+the code stores past vendor-date pairs in a set to flag the duplicates.
+
 
 7.total cost is input +output cost and the output cost is 8 times the input cost .
 
