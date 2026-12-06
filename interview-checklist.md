@@ -64,4 +64,4 @@ the code stores past vendor-date pairs in a set to flag the duplicates.
 
 7.total cost is input +output cost and the output cost is 8 times the input cost .
 
-8.We built the project module by module using Kiro, verified its suggestions, implemented the requirements and tested each module. git  tags track our progress, and guide-history stores our discussions with Kiro. One recommendation we rejected was returning an empty list when the index was not built. Instead, we chose to display a clear error.
+8.We built the project module by module using Kiro, verified its suggestions, implemented the requirements and tested each module. git  tags track our progress, and guide history stores our discussions with Kiro. 
