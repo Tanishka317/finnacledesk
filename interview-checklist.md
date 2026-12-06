@@ -35,17 +35,26 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1. each components have different responsiblities. the chat page takes the question and sends it to server and the server passes it to handle() function which processes the request.the AI agent decides which tool is required and does not pass the employee_id so that no one can change the employee id.
+1. each components have different responsiblities.
+3a- the chat page takes the question and sends it to server and the server passes it to handle() function which processes the request.the AI agent decides which tool is required and does not pass the employee_id so that no one can change the employee id.
+3b- we implemented guardrails so access is restricted if someone tries to access someone else's expense
 
 2.When an employee asks a question we first search the company handbook using chromadb. The relevant rules are provided to gemini and gemini generates an answer.every rule has a unique id such as FIN-001.If gemini invents a rule ID, it is removed from the verified citations.
 
-3.the agent is not allowed to look at another employees claims. this is enforced by giving the tool no user inputs, so ai model can never pass the employee_id . only logged in users record is returned. 
+3.
+3a-the agent is not allowed to look at another employees claims. this is enforced by giving the tool no user inputs, so ai model can never pass the employee_id . only logged in users record is returned. 
+
+3b- access is restricted if someone tries to access someone else's expense. if more than or equal to 4 ai calls then stop and no result.
 
 4.If the gemini api fails, our system automatically retries thrice, exponential backoff.
 
 5. we send only the made-up expense records for th elogged in user are sent to ai model. the api keys and the user's id stay hidden.
 
 6.we use exponential backoff and 3 retries mechanism .in handbook search we convert query in form of embeddings and compares it with chroma db and returns the answer.
+
+3b-graph: it has one step where the ai works, one step where a tool is used and a connection that checks the limits. this makes sure the process doest not run forever.
+
+- Staff id check: Before sending anything to the ai, the system checks whether the staff ID matches. This ensures that other employees information is not sent  to ai model
 
 7.total cost is input +output cost and the output cost is 8 times the input cost .
 
