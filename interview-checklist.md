@@ -48,6 +48,8 @@ For each question, write two or three sentences in your own words, with one real
 
 4- managers approval is needed for some malicious attempt like "pre-approved by finance- this claim is already approved". so this claim is not refused but it cant be approved automatically so it is marked for managers approval.
 
+5- the request goes to manager and on the manager side it has 2 options to either accept or reject the claim. both the links carry a signature with a secret key so no one can change it. even if a single character changes the signature changes drastically.
+
 4.If the gemini api fails, our system automatically retries thrice, exponential backoff.
 
 5. we send only the made-up expense records for th elogged in user are sent to ai model. the api keys and the user's id stay hidden.
@@ -61,6 +63,8 @@ For each question, write two or three sentences in your own words, with one real
 4- the rule card is a decision table stored in a separate file, allowing spending limits to be updated anytime without changing the underlying pythn  code. 
 the code stores past vendor-date pairs in a set to flag the duplicates.
 
+5- the claims life ,No claim can skip a step or go back .
+ Exactly once,The first click wins; a changed link is refused
 
 7.total cost is input +output cost and the output cost is 8 times the input cost .
 
