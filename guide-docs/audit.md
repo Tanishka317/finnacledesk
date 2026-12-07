@@ -123,3 +123,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** (continuing from approval)
 **Done:** Updated guide-state.md and audit.md. Ready to stage files and check for keys.
 **Decision:** Staging all changes and running key check.
+
+## Finish - Commit, 2026-12-07T06:04:38Z
+**Student said:** (continuing from previous)
+**Done:** Staged all files, ran key check `git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_"` which found no keys (exit code 1, no output), verified staged files (links.py and 7 guide-docs files), committed with message "Module 5: the manager decides". Working tree is clean. Verified `git check-ignore data/approval.key` prints "data/approval.key" (key file is ignored).
+**Decision:** Module 5 complete.
